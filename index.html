@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday, Sister!</title>
+  <style>
+    body { margin: 0; padding: 0; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); min-height: 100vh; overflow-x: hidden; font-family: 'Comic Sans MS', cursive, sans-serif; }
+    h1 { text-align: center; color: #fff; font-size: 3em; margin-top: 40px; text-shadow: 2px 2px 10px #f09, 4px 4px 24px #222; }
+    .message {
+      text-align: center;
+      margin: 30px auto 20px;
+      font-size: 1.6em;
+      color: #e46a76;
+      background: #fff8ed;
+      max-width: 480px;
+      display: inline-block;
+      padding: 18px 20px;
+      border-radius: 2em;
+      box-shadow: 2px 4px 16px rgba(240, 70, 120, 0.11);
+      line-height: 1.4em;
+      animation: pulse 1.2s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(1);} to { transform: scale(1.06);} }
+    .memes { margin: 32px auto 0; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .memes img { width: 180px; border-radius: 16px; border: 3px solid #fff4; box-shadow: 2px 6px 18px #9842b344, 4px 8px 24px #ddaaff11; }
+    #playBtn { display: block; margin: 32px auto 18px; font-size: 1.2em; padding: 12px 24px; border-radius: 2em; background: #ff89ab; color: #fff; border: none; cursor: pointer; box-shadow: 2px 4px 10px #f09a; }
+    #playBtn:hover { background: #fc427b; }
+    /* Add confetti effect */
+    .confetti { position: absolute; width: 10px; height: 24px; border-radius: 20%; opacity: 0.7; background: #fff; top: 0; animation: fall 3s linear infinite;}
+    @keyframes fall { 0% {top:-30px;} 100% {top:100vh;transform: rotate(360deg);} }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday, Dear Sister! 🎉</h1>
+  <div class="message">
+    ohh yesss its 16 november <br>
+    so, a very very very happy birthday to you are always best , pata kbhi kbhi ladai ho jati pr ye toh chlta , to the day you born to fast fastward to today you are always with me <br>
+    or kuch bolne ke liye nhi hai , bs mai hemsha aapke sath hu 🫡 <br>
+    wishing your a very happy birthday <br>
+    <br>
+    <span style="font-size: 1.15em; color: #4caf50">
+      by your brother (shantanu)
+    </span>
+  </div>
+  <div class="memes">
+    <img src="1000030447.jpg" alt="Sister 1">
+    <img src="1000030444.jpg" alt="Sister 2">
+  </div>
+  <button id="playBtn">▶ Play "Jug Jug Jiyo"</button>
+  <audio id="myAudio">
+    <source src="jugjugjiyo.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <script>
+    // Confetti
+    function randomColor() {
+      const colors = ['#fa99ca', '#fdfa4b', '#a6e3e9', '#ffc48c', '#90ee90', '#ffba61', '#F93A69', '#B983FF', '#FBF46D'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+    for(let i=0;i<70;i++){
+      let conf = document.createElement('div');
+      conf.classList.add('confetti');
+      conf.style.left = Math.random()*100 + 'vw';
+      conf.style.background = randomColor();
+      conf.style.animationDuration = (Math.random()*2+2) + 's';
+      document.body.appendChild(conf);
+    }
+    // Music play
+    document.getElementById('playBtn').onclick = function(){
+      var audio = document.getElementById("myAudio");
+      audio.play();
+      this.disabled = true;
+      this.innerText = "Playing...";
+    }
+  </script>
+</body>
+</html>
